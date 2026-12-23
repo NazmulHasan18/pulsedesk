@@ -122,7 +122,7 @@ function Bubble({ beat, isLatest }: { beat: Extract<Beat, { kind: "message" }>; 
           className={cn(
             "rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-snug shadow-sm",
             isVisitor
-              ? "rounded-br-sm bg-indigo text-white"
+              ? "rounded-br-sm bg-indigo text-on-brand"
               : "rounded-bl-sm bg-surface text-ink border border-line",
           )}
         >
@@ -130,7 +130,7 @@ function Bubble({ beat, isLatest }: { beat: Extract<Beat, { kind: "message" }>; 
           {isLatest && text.length < beat.text.length && <span className="caret-blink">▍</span>}
         </div>
         {isVisitor && (
-          <span className="mt-1 flex items-center gap-0.5 text-[10px] text-white/0">
+          <span className="mt-1 flex items-center gap-0.5 text-[10px] text-on-brand/0">
             <CheckCheck className="h-3 w-3 text-indigo/0" />
           </span>
         )}

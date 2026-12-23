@@ -87,7 +87,7 @@ export function EditAgentSheet({
             <Button
               type="submit"
               disabled={updateAgent.isPending}
-              className="w-full bg-indigo text-white hover:bg-indigo-dark"
+              className="w-full bg-indigo text-on-brand hover:bg-indigo-dark"
             >
               {updateAgent.isPending ? "Saving…" : "Save changes"}
             </Button>

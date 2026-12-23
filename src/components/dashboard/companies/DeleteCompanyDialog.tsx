@@ -43,7 +43,7 @@ export function DeleteCompanyDialog({ company, open, onOpenChange }: DeleteCompa
           <AlertDialogAction
             onClick={handleConfirm}
             disabled={isPending}
-            className="bg-danger text-white hover:bg-danger/90"
+            className="bg-danger text-on-brand hover:bg-danger/90"
           >
             {isPending ? "Removing…" : "Remove company"}
           </AlertDialogAction>

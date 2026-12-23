@@ -44,6 +44,11 @@ export default function RootLayout({
           {/* <OfflineScreen></OfflineScreen> */}
           <Toaster />
         </Provider>
+        <script
+          src="https://pulsedesk-widget.vercel.app/widget.js"
+          data-site-id="pd_918c25c9e4662855"
+          async
+        ></script>
       </body>
     </html>
   );

@@ -12,10 +12,7 @@ export default function WidgetPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="font-display text-2xl font-semibold text-ink">Widget & Site</h1>
-        <p className="text-sm text-muted-foreground">Add live chat to your website and choose how it looks.</p>
-      </div>
+      <p className="text-sm text-muted-foreground">Add live chat to your website and choose how it looks.</p>
 
       {isError ? (
         <p className="rounded-2xl border border-line bg-surface p-5 text-sm text-muted-foreground">

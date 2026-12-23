@@ -24,12 +24,7 @@ export default function CompanySettingsPage() {
   console.log(stats);
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="font-display text-2xl font-semibold text-ink">Company settings</h1>
-        <p className="text-sm text-muted-foreground">
-          Manage your workspace profile and support preferences.
-        </p>
-      </div>
+      <p className="text-sm text-muted-foreground">Manage your workspace profile and support preferences.</p>
 
       <CompanyStatsCards stats={stats} isLoading={statsLoading} />
 

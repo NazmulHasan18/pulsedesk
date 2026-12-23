@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, MessagesSquare, Users, UserCheck } from "lucide-react";
+import { AlertTriangle, Info, MessagesSquare, Users, UserCheck } from "lucide-react";
 import { useDashboardOverview } from "@/hooks/use-dashboard";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -31,12 +31,24 @@ export function OverviewSection() {
 
   if (isLoading) return <OverviewSkeleton />;
 
-  if (isError || !data) {
+  if (isError) {
     return (
       <Alert variant="destructive" className="border-danger/30 bg-danger-tint/40 text-danger">
         <AlertTriangle className="h-4 w-4" />
         <AlertTitle>Couldn&apos;t load the overview</AlertTitle>
         <AlertDescription>Try refreshing the page.</AlertDescription>
+      </Alert>
+    );
+  }
+
+  if (!data) {
+    return (
+      <Alert variant="default" className="border-info/30 bg-info-tint/40 text-info">
+        <Info className="h-4 w-4" />
+        <AlertTitle>Overview data is not available yet</AlertTitle>
+        <AlertDescription className="text-info/90">
+          Your dashboard is still being prepared. Please refresh in a moment; if this continues, contact your workspace administrator.
+        </AlertDescription>
       </Alert>
     );
   }

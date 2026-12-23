@@ -57,8 +57,8 @@ export default function CompanyDetailPage({ params }: CompanyDetailPageProps) {
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <div className="flex items-center gap-3">
-              <h1 className="font-display text-2xl font-semibold text-ink">{company.name}</h1>
+            <div className="flex items-center gap-2">
+              <p className="font-medium text-ink">{company.name}</p>
               <CompanyStatusBadge status={company.status || "ACTIVE"} />
             </div>
             <p className="mt-1 text-sm text-muted-foreground">

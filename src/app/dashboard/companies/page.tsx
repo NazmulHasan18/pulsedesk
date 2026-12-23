@@ -83,7 +83,6 @@ export default function CompaniesPage() {
     <div>
       <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink">Companies</h1>
           <p className="text-sm text-muted-foreground">
             Every tenant workspace on PulseDesk, across all plans.
           </p>

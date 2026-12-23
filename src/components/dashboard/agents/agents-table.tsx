@@ -152,7 +152,6 @@ export function AgentsTable() {
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl text-ink">Agents</h1>
           <p className="text-sm text-muted-foreground">
             {meta
               ? `${meta.total} agent${meta.total === 1 ? "" : "s"} in your workspace`
@@ -290,7 +289,7 @@ export function AgentsTable() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-danger text-white hover:bg-danger/90"
+              className="bg-danger text-on-brand hover:bg-danger/90"
               onClick={() => {
                 if (pendingDelete) deleteAgent.mutate(pendingDelete.publicId);
                 setPendingDelete(null);
@@ -314,7 +313,7 @@ export function AgentsTable() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-indigo text-white hover:bg-indigo-dark"
+              className="bg-indigo text-on-brand hover:bg-indigo-dark"
               onClick={() => {
                 if (pendingReset) resetPassword.mutate(pendingReset.publicId);
                 setPendingReset(null);

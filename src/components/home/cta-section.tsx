@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 export function CtaSection() {
   return (
     <section className="mx-auto max-w-7xl px-6 pb-24 lg:px-10">
-      <div className="relative overflow-hidden rounded-3xl bg-indigo px-10 py-16 text-center text-white sm:py-20">
+      <div className="relative overflow-hidden rounded-3xl bg-indigo px-10 py-16 text-center text-on-brand sm:py-20">
         <div
           className="pointer-events-none absolute inset-0 opacity-20"
           style={{

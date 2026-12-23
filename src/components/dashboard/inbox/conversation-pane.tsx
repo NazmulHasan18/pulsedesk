@@ -270,7 +270,7 @@ function Bubble({
           "whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm",
           fromCustomer
             ? "rounded-bl-sm border border-line bg-surface text-ink"
-            : "rounded-br-sm bg-indigo text-white",
+            : "rounded-br-sm bg-indigo text-on-brand",
           message.delivery === "sending" && "opacity-60",
         )}
       >

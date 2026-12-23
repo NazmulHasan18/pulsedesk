@@ -139,9 +139,9 @@ function initials(name: string) {
 }
 
 const statusStyles = {
-  OPEN: "bg-teal-500/10 text-teal-400",
-  PENDING: "bg-amber-500/10 text-amber-400",
-  RESOLVED: "bg-slate-500/10 text-slate-400",
+  OPEN: "bg-signal-tint text-signal-ink",
+  PENDING: "bg-amber-tint text-amber-ink",
+  RESOLVED: "bg-muted text-muted-foreground",
 };
 
 /* ------------------------------------------------------------------ */
@@ -155,7 +155,7 @@ function PresencePulse({ online }: { online: boolean }) {
       <svg viewBox="0 0 60 24" width="52" height="20" fill="none">
         <motion.path
           d={path}
-          stroke={online ? "#2dd4bf" : "#475569"}
+          stroke={online ? "var(--signal)" : "var(--muted-foreground)"}
           strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -165,9 +165,9 @@ function PresencePulse({ online }: { online: boolean }) {
         />
       </svg>
       <span
-        className={`h-1.5 w-1.5 rounded-full -ml-1 ${online ? "bg-teal-400 animate-pulse" : "bg-slate-600"}`}
+        className={`h-1.5 w-1.5 rounded-full -ml-1 ${online ? "bg-signal animate-pulse" : "bg-muted-foreground"}`}
       />
-      <span className={`text-xs ${online ? "text-teal-400" : "text-slate-500"}`}>
+      <span className={`text-xs ${online ? "text-signal-ink" : "text-muted-foreground"}`}>
         {online ? "Online now" : "Offline"}
       </span>
     </div>
@@ -196,15 +196,15 @@ export default function AdminAgentDetailPage() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-50 px-6 py-10">
+    <div className="min-h-screen bg-background text-foreground px-6 py-10">
       <div className="max-w-5xl mx-auto">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-5">
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-5">
           <span>Company Admin</span>
           <ChevronRight size={12} />
           <span>Team</span>
           <ChevronRight size={12} />
-          <span className="text-slate-300">{agent.name}</span>
+          <span className="text-foreground">{agent.name}</span>
         </div>
 
         {/* Header */}
@@ -213,36 +213,36 @@ export default function AdminAgentDetailPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
         >
-          <Card className="bg-slate-900 border-slate-800">
+          <Card>
             <CardContent className="p-6 flex items-start justify-between flex-wrap gap-5">
               <div className="flex gap-4">
-                <Avatar className="h-14 w-14 border border-slate-800">
-                  <AvatarFallback className="bg-slate-800 text-teal-400 font-display text-lg">
+                <Avatar className="h-14 w-14 border border-border">
+                  <AvatarFallback className="bg-muted text-signal-ink font-display text-lg">
                     {initials(agent.name)}
                   </AvatarFallback>
                 </Avatar>
                 <div>
+                  <p className="font-medium text-ink">{agent.name}</p>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h1 className="font-display text-2xl">{agent.name}</h1>
                     <Badge
                       variant="outline"
-                      className="border-slate-700 text-slate-400 uppercase text-[10px] tracking-wide"
+                      className="border-border text-muted-foreground uppercase text-[10px] tracking-wide"
                     >
                       {agent.role}
                     </Badge>
                     <Badge
                       className={`text-[10px] uppercase tracking-wide border-0 ${
-                        agent.isActive ? "bg-teal-500/10 text-teal-400" : "bg-rose-500/10 text-rose-400"
+                        agent.isActive ? "bg-signal-tint text-signal-ink" : "bg-danger-tint text-danger"
                       }`}
                     >
                       {agent.isActive ? "Active" : "Deactivated"}
                     </Badge>
                   </div>
-                  <div className="flex items-center gap-1.5 text-sm text-slate-400 mt-2">
+                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground mt-2">
                     <Mail size={13} />
                     {agent.email}
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-1">
+                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
                     <Building2 size={12} />
                     Member of {company.name} since {formatDate(agent.createdAt)}
                   </div>
@@ -254,7 +254,7 @@ export default function AdminAgentDetailPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-slate-700 bg-slate-800 hover:border-teal-500"
+                  className="border-border bg-muted hover:border-signal"
                 >
                   <Pencil size={14} className="mr-1.5" />
                   Edit agent
@@ -266,13 +266,13 @@ export default function AdminAgentDetailPage() {
                         {...props}
                         variant="outline"
                         size="icon"
-                        className="border-slate-700 bg-slate-800"
+                        className="border-border bg-muted"
                       >
                         <MoreVertical size={16} />
                       </Button>
                     )}
                   ></DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="bg-slate-900 border-slate-800 text-slate-300">
+                  <DropdownMenuContent align="end" className="bg-popover border-border text-popover-foreground">
                     <DropdownMenuItem className="gap-2">
                       <ShieldCheck size={14} />
                       Promote to Admin
@@ -281,8 +281,8 @@ export default function AdminAgentDetailPage() {
                       <KeyRound size={14} />
                       Reset password
                     </DropdownMenuItem>
-                    <DropdownMenuSeparator className="bg-slate-800" />
-                    <DropdownMenuItem className="gap-2 text-rose-400 focus:text-rose-400">
+                    <DropdownMenuSeparator className="bg-border" />
+                    <DropdownMenuItem className="gap-2 text-danger focus:text-danger">
                       <UserMinus size={14} />
                       Remove from company
                     </DropdownMenuItem>
@@ -302,12 +302,12 @@ export default function AdminAgentDetailPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: 0.05 * i }}
             >
-              <Card className="bg-slate-900 border-slate-800">
+              <Card>
                 <CardContent className="p-4">
-                  <s.icon size={16} className="text-slate-500" />
+                  <s.icon size={16} className="text-muted-foreground" />
                   <div className="font-mono-dm text-2xl mt-3">{s.value}</div>
-                  <div className="text-xs text-slate-400 mt-1">{s.label}</div>
-                  <div className="text-[11px] text-teal-400 mt-2">{s.delta}</div>
+                  <div className="text-xs text-muted-foreground mt-1">{s.label}</div>
+                  <div className="text-[11px] text-signal-ink mt-2">{s.delta}</div>
                 </CardContent>
               </Card>
             </motion.div>
@@ -321,9 +321,9 @@ export default function AdminAgentDetailPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.2 }}
           >
-            <Card className="bg-slate-900 border-slate-800">
+            <Card>
               <CardContent className="p-5">
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">
+                <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
                   Conversation volume · 7 days
                 </div>
                 <div style={{ height: 150 }}>
@@ -331,24 +331,24 @@ export default function AdminAgentDetailPage() {
                     <AreaChart data={weeklyActivity} margin={{ top: 10, right: 6, left: 0, bottom: 0 }}>
                       <defs>
                         <linearGradient id="pdArea" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#2dd4bf" stopOpacity={0.35} />
-                          <stop offset="100%" stopColor="#2dd4bf" stopOpacity={0} />
+                          <stop offset="0%" stopColor="var(--signal)" stopOpacity={0.35} />
+                          <stop offset="100%" stopColor="var(--signal)" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <YAxis hide domain={[0, "dataMax + 4"]} />
                       <Tooltip
                         contentStyle={{
-                          background: "#1e293b",
-                          border: "1px solid #334155",
+                          background: "var(--popover)",
+                          border: "1px solid var(--border)",
                           borderRadius: 8,
                           fontSize: 12,
                         }}
-                        labelStyle={{ color: "#94a3b8" }}
+                        labelStyle={{ color: "var(--muted-foreground)" }}
                       />
                       <Area
                         type="monotone"
                         dataKey="v"
-                        stroke="#2dd4bf"
+                        stroke="var(--signal)"
                         strokeWidth={2}
                         fill="url(#pdArea)"
                       />
@@ -356,9 +356,9 @@ export default function AdminAgentDetailPage() {
                   </ResponsiveContainer>
                 </div>
 
-                <Separator className="my-4 bg-slate-800" />
+                <Separator className="my-4 bg-border" />
 
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">
+                <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
                   Recent conversations
                 </div>
                 <div className="flex flex-col">
@@ -368,14 +368,14 @@ export default function AdminAgentDetailPage() {
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.25, delay: 0.04 * i }}
-                      className="grid grid-cols-[1.3fr_2fr_auto_auto] items-center gap-3 py-3 border-b border-slate-800/60 last:border-0"
+                      className="grid grid-cols-[1.3fr_2fr_auto_auto] items-center gap-3 py-3 border-b border-border/60 last:border-0"
                     >
                       <div className="text-sm">{c.customer}</div>
-                      <div className="text-sm text-slate-400 truncate">{c.subject}</div>
+                      <div className="text-sm text-muted-foreground truncate">{c.subject}</div>
                       {c.fromAi ? (
                         <Badge
                           variant="outline"
-                          className="border-slate-700 text-slate-400 gap-1 text-[10px]"
+                          className="border-border text-muted-foreground gap-1 text-[10px]"
                         >
                           <Bot size={11} />
                           AI handoff
@@ -397,50 +397,50 @@ export default function AdminAgentDetailPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.25 }}
           >
-            <Card className="bg-slate-900 border-slate-800">
+            <Card>
               <CardContent className="p-5 flex flex-col gap-3">
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   Agent details
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-slate-500 text-xs">Agent ID</span>
+                  <span className="text-muted-foreground text-xs">Agent ID</span>
                   <button
                     onClick={handleCopy}
-                    className="font-mono-dm text-xs text-slate-400 hover:text-teal-400 flex items-center gap-1"
+                    className="font-mono-dm text-xs text-muted-foreground hover:text-signal-ink flex items-center gap-1"
                   >
                     {copied ? <Check size={12} /> : <Copy size={12} />}
                     {agent.publicId.slice(0, 14)}…
                   </button>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-slate-500 text-xs">Company</span>
+                  <span className="text-muted-foreground text-xs">Company</span>
                   <span className="text-xs">{company.name}</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-slate-500 text-xs">Role</span>
+                  <span className="text-muted-foreground text-xs">Role</span>
                   <span className="text-xs">{agent.role}</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-slate-500 text-xs">Created</span>
+                  <span className="text-muted-foreground text-xs">Created</span>
                   <span className="text-xs">{formatDate(agent.createdAt)}</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-slate-500 text-xs">Last updated</span>
+                  <span className="text-muted-foreground text-xs">Last updated</span>
                   <span className="text-xs">{formatDate(agent.updatedAt)}</span>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-slate-900 border-rose-900/40">
+            <Card className="border-danger/40">
               <CardContent className="p-5 flex flex-col gap-3">
-                <div className="text-xs font-semibold uppercase tracking-wide text-rose-400">Danger zone</div>
-                <p className="text-xs text-slate-500">
+                <div className="text-xs font-semibold uppercase tracking-wide text-danger">Danger zone</div>
+                <p className="text-xs text-muted-foreground">
                   Removing this agent revokes their access immediately and reassigns open conversations.
                 </p>
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-rose-900/60 bg-rose-500/5 text-rose-400 hover:bg-rose-500/10 w-full"
+                  className="border-danger/60 bg-danger-tint text-danger hover:bg-danger-tint/80 w-full"
                 >
                   <UserMinus size={14} className="mr-1.5" />
                   Remove from company

@@ -13,6 +13,8 @@
   --line-strong: #cfccc0;
   --danger: #f42323;
   --danger-tint: #ffe5e5;
+  --info: #1677c8;
+  --info-tint: #e2f2ff;
 
   --indigo: #4b4fe0;
   --indigo-dark: #3638b8;
@@ -27,6 +29,8 @@
   --amber-ink: #9c6413;
   --brand-panel: #14171c;
   --brand-panel-2: color-mix(in oklch, var(--brand-panel), white 8%);
+  --on-brand: #fffefb;
+  --overlay: rgb(20 23 28);
   --code-panel: #0c0e12;
   --code-syntax-key: #8fd3ff;
   --code-syntax-string: #b8f0c2;
@@ -74,6 +78,8 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-danger-tint: var(--danger-tint);
+  --color-info: var(--info);
+  --color-info-tint: var(--info-tint);
   --color-indigo: var(--indigo);
   --color-indigo-dark: var(--indigo-dark);
   --color-indigo-tint: var(--indigo-tint);
@@ -86,6 +92,8 @@
   --color-amber: var(--amber);
   --color-brand-panel: var(--brand-panel);
   --color-brand-panel-2: var(--brand-panel-2);
+  --color-on-brand: var(--on-brand);
+  --color-overlay: var(--overlay);
   --color-code-panel: var(--code-panel);
   --color-code-syntax-key: var(--code-syntax-key);
   --color-code-syntax-string: var(--code-syntax-string);
@@ -229,6 +237,8 @@ html {
 }
 
 .dark {
+  --on-brand: #f5f7fb;
+  --overlay: rgb(0 0 0);
   --paper: #0f1115;
   --surface: #151922;
   --ink: #f5f7fb;
@@ -236,6 +246,8 @@ html {
   --line: #2a2f3a;
   --line-strong: #3a4150;
   --danger-tint: #4b1d1d;
+  --info: #6bbcff;
+  --info-tint: #152b42;
   --indigo-tint: #1f2240;
   --signal-tint: #12261d;
   --signal-ink: #79dfad;

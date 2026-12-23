@@ -15,7 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ChevronDown, LayoutDashboard, LogOut, Menu, User, X } from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogOut, Menu, Settings, X } from "lucide-react";
 import { handleLogout } from "@/helpers/handelLogout";
 
 const links = [
@@ -113,9 +113,9 @@ export function NavBar() {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem>
-                      <Link href="/dashboard/profile" className="cursor-pointer flex gap-2 items-center">
-                        <User className="mr-2 h-4 w-4" />
-                        Profile
+                      <Link href="/dashboard/settings/company" className="cursor-pointer flex gap-2 items-center">
+                        <Settings className="mr-2 h-4 w-4" />
+                        Settings
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
@@ -192,12 +192,12 @@ export function NavBar() {
                   Dashboard
                 </Link>
                 <Link
-                  href="/dashboard/profile"
+                  href="/dashboard/settings/company"
                   onClick={closeMobile}
                   className="flex items-center gap-2 rounded-md px-2 py-2 text-sm text-ink hover:bg-surface"
                 >
-                  <User className="h-4 w-4" />
-                  Profile
+                  <Settings className="h-4 w-4" />
+                  Settings
                 </Link>
                 <button
                   onClick={() => {

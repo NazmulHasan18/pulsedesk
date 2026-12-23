@@ -10,7 +10,6 @@ import { CtaSection } from "@/components/home/cta-section";
 import { Footer } from "@/components/home/footer";
 
 export default function Home() {
-  const user = null;
   return (
     <>
       <div className="min-h-screen">
@@ -27,9 +26,6 @@ export default function Home() {
         </main>
         <Footer />
       </div>
-      {user && (
-        <script src="https://pulsedesk-jet.vercel.app/widget.js" data-site-id="pulsedesk" async></script>
-      )}
     </>
   );
 }

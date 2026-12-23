@@ -134,7 +134,7 @@ export function ConversationList({
                   </span>
                   {c.unreadCount > 0 && (
                     <span
-                      className="ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-amber px-1.5 text-[11px] font-semibold text-white"
+                      className="ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-amber px-1.5 text-[11px] font-semibold text-on-brand"
                       aria-label={`${c.unreadCount} unread`}
                     >
                       {c.unreadCount > 99 ? "99+" : c.unreadCount}

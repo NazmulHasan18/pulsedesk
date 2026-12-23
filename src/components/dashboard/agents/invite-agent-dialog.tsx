@@ -46,7 +46,7 @@ export function InviteAgentDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={(props) => (
-          <Button {...props} className="gap-2 bg-indigo text-white hover:bg-indigo-dark">
+          <Button {...props} className="gap-2 bg-indigo text-on-brand hover:bg-indigo-dark">
             <UserPlus className="h-4 w-4" />
             Invite agent
           </Button>
@@ -101,7 +101,7 @@ export function InviteAgentDialog() {
             <Button
               type="submit"
               disabled={inviteAgent.isPending}
-              className="bg-indigo text-white hover:bg-indigo-dark"
+              className="bg-indigo text-on-brand hover:bg-indigo-dark"
             >
               {inviteAgent.isPending ? "Sending…" : "Send invite"}
             </Button>

@@ -24,14 +24,13 @@ const LABELS: Record<View, string> = {
 };
 
 interface InboxViewProps {
-  title: string;
   description: string;
   views: View[];
 }
 
 // The selected tab and conversation live in the URL (?view=&c=), so a
 // refresh or a shared link opens the same chat.
-export function InboxView({ title, description, views }: InboxViewProps) {
+export function InboxView({ description, views }: InboxViewProps) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -59,12 +58,7 @@ export function InboxView({ title, description, views }: InboxViewProps) {
   return (
     <div className="flex h-[calc(100vh-4rem)] flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h1 className="font-display text-2xl font-semibold text-ink">
-            {title}
-          </h1>
-          <p className="text-sm text-muted-foreground">{description}</p>
-        </div>
+        <p className="text-sm text-muted-foreground">{description}</p>
         {socketStatus === "reconnecting" && (
           <p
             role="status"
